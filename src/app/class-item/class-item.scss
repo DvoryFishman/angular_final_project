@@ -1,0 +1,94 @@
+:host {
+  --mint: #AAF0D1;
+  --soft-blue: #B0C4DE;
+  --antique-pink: #DCAE96; // ורוד עתיק אמיתי
+  --antique-pink-bg: #FDF8F5; // גוון רקע עדין מאוד
+  --dark-text: #2D3436;
+}
+
+.card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 32px; // עיגול מודרני רך
+  padding: 35px;
+  border: 1px solid rgba(176, 196, 222, 0.3);
+  box-shadow: 0 15px 45px rgba(176, 196, 222, 0.1);
+  transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(176, 196, 222, 0.2);
+    border-color: var(--mint);
+  }
+
+  // עיצוב למצב "שיעור התחיל"
+  &.started {
+    background-color: var(--antique-pink-bg);
+    border-color: var(--antique-pink);
+
+    .badge {
+      background: var(--antique-pink);
+      color: #FFFFFF;
+    }
+
+    .price-label {
+      color: var(--antique-pink);
+    }
+  }
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: var(--mint);
+  color: var(--dark-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--dark-text);
+  margin: 10px 0;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(176, 196, 222, 0.15);
+
+    .label {
+      color: var(--soft-blue);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .value {
+      color: var(--dark-text);
+      font-weight: 500;
+    }
+
+    &.price-row {
+      border-bottom: none;
+      margin-top: 10px;
+      
+      .price-label {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--mint);
+      }
+    }
+  }
+}

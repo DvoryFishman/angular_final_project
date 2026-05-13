@@ -1,0 +1,134 @@
+:host {
+  --mint: #AAF0D1;
+  --soft-blue: #B0C4DE;
+  --pink-antique: #DCAE96;
+  --dark-grey: #333333;
+  --white: #FFFFFF;
+  --bg-clean: #F8FAFB;
+
+  display: block;
+  padding: 40px;
+  background: var(--bg-clean);
+  min-height: 100vh;
+  font-family: 'Assistant', sans-serif;
+}
+
+.registration-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 40px;
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--dark-grey);
+    margin-bottom: 8px;
+  }
+  p { color: var(--soft-blue); font-weight: 500; }
+}
+
+.filters, .registration-form, .grid-section {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(176, 196, 222, 0.2); // צל כחלחל עדין
+  border: 1px solid rgba(176, 196, 222, 0.2);
+  margin-bottom: 30px;
+}
+
+// שדרוג שדות הקלט
+input, select {
+  border: 1.5px solid rgba(176, 196, 222, 0.4) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    border-color: var(--mint) !important;
+    box-shadow: 0 0 0 4px rgba(170, 240, 209, 0.2) !important;
+    outline: none;
+  }
+}
+
+// כפתור "הוסף נרשמת" בורוד עתיק
+.submit-button {
+  background: var(--pink-antique) !important;
+  color: white !important;
+  border-radius: 50px !important;
+  padding: 14px 40px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(220, 174, 150, 0.3) !important;
+  border: none !important;
+  
+  &:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+  }
+}
+
+/* ag-grid overrides - הפיכת הטבלה לאסתטית */
+::ng-deep .ag-theme-alpine {
+  --ag-border-color: rgba(176, 196, 222, 0.2);
+  --ag-header-background-color: #FDFDFD;
+  --ag-row-hover-color: rgba(170, 240, 209, 0.1);
+  --ag-selected-row-background-color: rgba(170, 240, 209, 0.2);
+  
+  .ag-header-cell-label { color: var(--soft-blue); font-weight: 700; }
+  .ag-cell { display: flex; align-items: center; color: var(--dark-grey); }
+}
+
+// המודל (פרטי נרשמת)
+.modal {
+  border-radius: 40px !important;
+  border: none !important;
+  padding: 45px !important;
+  
+  h2 { color: var(--pink-antique); font-family: 'Playfair Display', serif; }
+  
+  dd { color: var(--pink-antique) !important; font-size: 1.2rem !important; }
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 25, 39, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.form-modal {
+  max-width: 760px;
+}
+
+.modal h2 {
+  color: var(--pink-antique);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.button-group {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.cancel-button {
+  background: transparent !important;
+  color: var(--dark-grey) !important;
+  border: 1.5px solid rgba(176, 196, 222, 0.8) !important;
+  border-radius: 50px !important;
+  padding: 14px 32px !important;
+  font-weight: 700 !important;
+}
+

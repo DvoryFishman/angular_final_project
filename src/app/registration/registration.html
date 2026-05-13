@@ -1,0 +1,152 @@
+<section class="registration-page">
+  <div class="page-header">
+    <h1>ניהול נרשמות</h1>
+    <p>כלי יוקרתי לניהול מטופלות, סינון חכם ויצירת נרשמות במהירות.</p>
+  </div>
+
+  <section class="card-section filters">
+    <h2>סינון ומציאת נרשמות</h2>
+    <form [formGroup]="filterForm" class="filters-grid">
+      <div class="filter-field">
+        <label>שם / משפחה</label>
+        <input formControlName="name" placeholder="חפש לפי שם" />
+      </div>
+      <div class="filter-field">
+        <label>טלפון</label>
+        <input formControlName="phone" placeholder="חפש לפי טלפון" />
+      </div>
+      <div class="filter-field">
+        <label>מספר זהות</label>
+        <input formControlName="idNumber" placeholder="חפש לפי ת.ז." />
+      </div>
+      <div class="filter-field">
+        <label>שיעור</label>
+        <select formControlName="lesson">
+          <option value="">כל השיעורים</option>
+          <option *ngFor="let lesson of lessons" [value]="lesson">{{ lesson }}</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label>סטטוס תשלום</label>
+        <select formControlName="paid">
+          <option value="all">כל הסטטוסים</option>
+          <option value="paid">שולם</option>
+          <option value="notPaid">לא שולם</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label>מחיר מינימלי</label>
+        <input type="number" formControlName="minPrice" placeholder="מ-" />
+      </div>
+      <div class="filter-field">
+        <label>מחיר מקסימלי</label>
+        <input type="number" formControlName="maxPrice" placeholder="עד-" />
+      </div>
+    </form>
+  </section>
+
+  <section class="card-section grid-section">
+    <div class="section-header">
+      <h2>טבלת נרשמות</h2>
+      <p>הצג וערוך רשומות במהירות דרך טבלה נקייה ונוחה.</p>
+    </div>
+    <ag-grid-angular
+      class="ag-theme-alpine"
+      style="width: 100%; height: 480px;"
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+      [defaultColDef]="defaultColDef"
+      (cellClicked)="onCellClicked($event)">
+    </ag-grid-angular>
+  </section>
+
+  <section class="card-section registration-form">
+    <div class="section-header">
+      <h2>ניהול נרשמות חדשות</h2>
+      <p>לחץ על הכפתור כדי לפתוח חלון קליטה ולהוסיף נרשמת לרשימה.</p>
+      <button type="button" class="submit-button" (click)="openAddRegistrantModal()">נרשמת חדשה</button>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" *ngIf="showAddRegistrantModal">
+    <div class="modal form-modal">
+      <h2>הוספת נרשמת חדשה</h2>
+      <form [formGroup]="registrationForm" (ngSubmit)="addRegistrant()">
+        <div class="form-row">
+          <div class="form-field">
+            <label>שם פרטי</label>
+            <input formControlName="firstName" placeholder="לדוגמה נעמה" />
+          </div>
+          <div class="form-field">
+            <label>שם משפחה</label>
+            <input formControlName="lastName" placeholder="לדוגמה לוי" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>טלפון</label>
+            <input formControlName="phone" placeholder="050-1234567" />
+          </div>
+          <div class="form-field">
+            <label>ת.ז.</label>
+            <input formControlName="idNumber" placeholder="123456789" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>שיעור</label>
+            <select formControlName="lesson">
+              <option value="">בחר שיעור</option>
+              <option *ngFor="let lesson of lessons" [value]="lesson">{{ lesson }}</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>מחיר</label>
+            <input type="number" formControlName="price" placeholder="400" />
+          </div>
+        </div>
+
+        <div class="form-row form-row-pay">
+          <div class="form-field">
+            <label>שולם</label>
+            <select formControlName="paid">
+              <option [value]="true">כן</option>
+              <option [value]="false">לא</option>
+            </select>
+          </div>
+          <div class="button-group">
+            <button type="submit" class="submit-button">הוסף נרשמת</button>
+            <button type="button" class="cancel-button" (click)="closeAddRegistrantModal()">ביטול</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="selectedRegistrant">
+    <div class="modal">
+      <h2>פרטי נרשמת</h2>
+      <div class="modal-details">
+        <dl>
+          <dt>שם</dt>
+          <dd>{{ selectedRegistrant.firstName }}</dd>
+          <dt>משפחה</dt>
+          <dd>{{ selectedRegistrant.lastName }}</dd>
+          <dt>טלפון</dt>
+          <dd>{{ selectedRegistrant.phone }}</dd>
+          <dt>ת.ז.</dt>
+          <dd>{{ selectedRegistrant.idNumber }}</dd>
+          <dt>שיעור</dt>
+          <dd>{{ selectedRegistrant.lesson }}</dd>
+          <dt>מחיר</dt>
+          <dd>{{ selectedRegistrant.price }}</dd>
+          <dt>שולם</dt>
+          <dd>{{ selectedRegistrant.paid ? 'כן' : 'לא' }}</dd>
+        </dl>
+      </div>
+      <button type="button" class="close-button" (click)="closeDetails()">סגור</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+<section class="details-page" *ngIf="selectedClass">
+  <div class="details-header">
+    <button class="back-button" routerLink="/classes-list">
+      <span>←</span> חזרה לקטלוג השיעורים
+    </button>
+    <h1>{{ selectedClass.name }}</h1>
+  </div>
+
+  <div class="details-card">
+    <div class="details-grid">
+      <div class="detail-item">
+        <span class="label">בהדרכת</span>
+        <span class="value">{{ selectedClass.teacher }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">השקעה</span>
+        <span class="value price">{{ selectedClass.price }}₪</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">זמן ומפגשים</span>
+        <div>
+          <span class="value">{{ selectedClass.day }} ב-{{ selectedClass.time }}</span>
+          <small class="supporting">{{ selectedClass.meetings }} מפגשים</small>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">יוצאים לדרך ב-</span>
+        <span class="value">{{ selectedClass.startDate }}</span>
+      </div>
+    </div>
+
+    <div class="action-footer">
+      <button class="cta-button">שרייני לעצמך מקום</button>
+    </div>
+  </div>
+</section>

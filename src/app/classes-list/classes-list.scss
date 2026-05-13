@@ -1,0 +1,31 @@
+.classes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  background-color: #FFFFFF; // לבן נקי קריספי
+}
+
+.page-header {
+  text-align: right;
+  margin-bottom: 50px;
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #2D3436;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 1.25rem;
+    color: #B0C4DE; // Soft Blue
+    font-weight: 500;
+  }
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px; // ריווח גדול יותר לנראות יוקרתית
+}

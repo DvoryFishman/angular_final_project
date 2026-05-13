@@ -1,0 +1,112 @@
+:host {
+  --color-mint: #AAF0D1;
+  --color-blue: #B0C4DE;
+  --color-pink: #DCAE96;
+  --color-dark: #333333;
+  --color-white: #FFFFFF;
+  --color-bg: #F9FBFB; // לבן נקי עם נגיעה של מנטה
+  
+  display: block;
+  padding: 40px 24px;
+  background: var(--color-bg);
+  min-height: calc(100vh - 64px);
+  font-family: 'Assistant', sans-serif;
+}
+
+.details-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: slideUp 0.8s ease-out;
+}
+
+.details-header {
+  margin-bottom: 40px;
+  text-align: right;
+
+  .back-button {
+    background: none;
+    border: none;
+    color: var(--color-blue);
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+    
+    &:hover { color: var(--color-pink); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif; // גופן אמנותי לכותרת
+    font-size: 3rem;
+    color: var(--color-dark);
+    position: relative;
+    display: inline-block;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--color-mint);
+      border-radius: 2px;
+    }
+  }
+}
+
+.details-card {
+  background: var(--color-white);
+  border-radius: 32px; // פינות מעוגלות מאוד למראה מודרני
+  padding: 48px;
+  box-shadow: 0 20px 40px rgba(176, 196, 222, 0.15); // צל כחול עדין
+  border: 1px solid rgba(176, 196, 222, 0.2);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border-right: 3px solid transparent;
+  transition: all 0.3s;
+
+  &:hover {
+    border-right-color: var(--color-mint);
+    background: rgba(170, 240, 209, 0.05);
+  }
+
+  .label {
+    font-size: 0.9rem;
+    color: var(--color-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .value {
+    font-size: 1.4rem;
+    color: var(--color-dark);
+    font-weight: 700;
+    
+    &.price {
+      color: var(--color-pink); // מחיר בורוד עתיק
+      font-size: 1.8rem;
+    }
+  }
+}
+
+// אנימציה לכניסת העמוד
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

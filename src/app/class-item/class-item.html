@@ -1,0 +1,24 @@
+<article class="card" [class.started]="isStarted">
+  <div class="badge">{{ isStarted ? 'בשידור חי' : 'רישום פתוח' }}</div>
+  
+  <h3>{{ lesson.name }}</h3>
+
+  <div class="card-details">
+    <div class="detail-row">
+      <span class="label">מורה</span>
+      <span class="value">{{ lesson.teacher }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">מתי</span>
+      <span class="value">{{ lesson.day }} ב-{{ lesson.time }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">מפגשים</span>
+      <span class="value">{{ lesson.meetings }}</span>
+    </div>
+    <div class="detail-row price-row">
+      <span class="label">עלות הקורס</span>
+      <span class="price-label">{{ lesson.price }}₪</span>
+    </div>
+  </div>
+</article>

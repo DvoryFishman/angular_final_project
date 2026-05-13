@@ -1,0 +1,10 @@
+<div class="classes-container">
+  <div class="page-header">
+    <h1>השיעורים שלנו</h1>
+    <p>בחרו את השיעור המתאים לכם</p>
+  </div>
+  
+  <div class="classes-grid">
+    <app-class-item *ngFor="let lesson of classes" [lesson]="lesson"></app-class-item>
+  </div>
+</div>
